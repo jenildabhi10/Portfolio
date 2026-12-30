@@ -43,8 +43,8 @@ export default function About() {
                 marginBottom: "1.5rem",
               }}
             >
-              I&apos;m Jenil Dabhi — a Master&apos;s student in Computer
-              Science at{" "}
+              I&apos;m Jenil Dabhi — I earned my Master&apos;s in Computer
+              Science (December 2026) at{" "}
               <span
                 style={{
                   color: "var(--text-secondary)",

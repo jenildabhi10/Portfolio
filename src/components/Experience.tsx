@@ -349,10 +349,10 @@ export default function Experience() {
                         marginTop: "2px",
                       }}
                     >
-                      Aug 2024 – Present · San Bernardino, CA
+                      Aug 2024 – Dec 2026 · San Bernardino, CA
                     </p>
                   </div>
-                  <span className="status-badge in-progress">In Progress</span>
+                  <span className="status-badge completed">Completed</span>
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
                   {[

@@ -264,7 +264,7 @@ export default function Hero() {
             margin: "0 auto 2.5rem",
           }}
         >
-          MS Computer Science student at{" "}
+          MS Computer Science graduate (Dec 2026),{" "}
           <span style={{ color: "var(--text-secondary)", fontWeight: 500 }}>
             California State University, San Bernardino
           </span>{" "}

@@ -5,104 +5,54 @@ import { useRef } from "react";
 const projects = [
   {
     id: "01",
-    title: "NYC Taxi ETL & Analytics Pipeline",
-    subtitle: "Data Engineering + ML",
+    title: "TruckCast: Food Truck Forecasting & Parking Planner",
+    subtitle: "Forecasting + Optimization · Synthetic data",
     description:
-      "Engineered an ETL pipeline for 3M+ NYC taxi records using Medallion Architecture (Bronze→Silver→Gold). DuckDB SQL analysis for revenue & demand patterns. Random Forest fare prediction (R²=0.93). Interactive Dash dashboard with KPIs, heatmaps & revenue trends.",
-    tags: [
-      "Python",
-      "Pandas",
-      "DuckDB",
-      "Parquet",
-      "Scikit-Learn",
-      "Plotly Dash",
-      "ETL",
-    ],
+      "Daily pipeline for a simulated 20-truck LA fleet: raw files to Postgres (bronze, silver, gold), LightGBM sales forecasts, and a greedy planner that picks each truck's spot. On a 2026 holdout the model's error is 37% below the best naive baseline, and its parking plans earned 31% more than where operators actually parked, scored against the simulator's true demand. Streamlit dashboard, nightly GitHub Actions.",
+    tags: ["Python", "LightGBM", "PostgreSQL", "Supabase", "Streamlit", "GitHub Actions"],
     metrics: [
-      { label: "Records", value: "3M+" },
-      { label: "R² Score", value: "0.93" },
-      { label: "Architecture", value: "Medallion" },
+      { label: "MAE vs baseline", value: "32 vs 51" },
+      { label: "Plan profit", value: "+31%" },
+      { label: "Data", value: "Synthetic" },
     ],
-    github: "https://github.com/jenildabhi10/nyc-taxi-etl-pipeline",
+    github: "https://github.com/jenildabhi10/truckcast-pipeline",
     featured: true,
     color: "var(--accent-cyan)",
-    icon: "🚕",
+    icon: "🚚",
   },
   {
     id: "02",
-    title: "Energy Grid Stress & Renewable Analyzer",
-    subtitle: "XGBoost + LSTM + Anomaly Detection",
+    title: "Supply Chain Intelligence System",
+    subtitle: "XGBoost · FastAPI · Next.js · LLM agent",
     description:
-      "End-to-end ML pipeline integrating EIA, NOAA & Census APIs into SQLite (2.5M+ records). XGBoost grid stress forecasting (R²=0.91, SHAP interpretability). PyTorch LSTM for 48-hour demand forecasting (MAPE=3.68%). K-Means regional clustering & Isolation Forest anomaly detection.",
-    tags: [
-      "XGBoost",
-      "PyTorch LSTM",
-      "SQLite",
-      "SHAP",
-      "K-Means",
-      "Isolation Forest",
-      "Dash",
-    ],
+      "Port congestion risk for U.S. container ports from five public data feeds: medallion data lake, XGBoost with walk-forward validation and SHAP, FastAPI, Next.js dashboard and a tool-calling LLM agent. I found and fixed target leakage that had inflated the first PR-AUC to 0.99, and now report the model against a last-month baseline.",
+    tags: ["XGBoost", "SHAP", "FastAPI", "Next.js", "DuckDB", "LLM agent"],
     metrics: [
-      { label: "Records", value: "2.5M+" },
-      { label: "R² Score", value: "0.91" },
-      { label: "MAPE", value: "3.68%" },
+      { label: "Tests", value: "280" },
+      { label: "Data feeds", value: "5" },
+      { label: "Leakage", value: "Fixed" },
     ],
-    github: "https://github.com/jenildabhi10",
+    github: "https://github.com/jenildabhi10/supply-chain-intelligence-system",
     featured: true,
     color: "var(--accent-blue)",
-    icon: "⚡",
+    icon: "🚢",
   },
   {
     id: "03",
-    title: "Sentiment Analysis with Transformers",
-    subtitle: "NLP / HuggingFace",
+    title: "NYC Taxi ETL & Analytics Pipeline",
+    subtitle: "Data Engineering",
     description:
-      "Sentiment classification using HuggingFace DistilBERT. Compares Transformer vs VADER baseline. Built interactive Streamlit app for real-time inference on user-entered text.",
-    tags: ["HuggingFace", "DistilBERT", "Streamlit", "NLP", "Python"],
+      "Bronze, silver and gold pipeline over 2.9M NYC taxi trips (January 2023): Parquet storage, DuckDB SQL analysis, and a Dash dashboard. A Random Forest reconstructs metered fares (R² 0.96) from distance and trip time.",
+    tags: ["Python", "Pandas", "DuckDB", "Parquet", "Scikit-Learn", "Plotly Dash"],
     metrics: [
-      { label: "Model", value: "BERT" },
-      { label: "Accuracy", value: "~92%" },
-      { label: "App", value: "Streamlit" },
+      { label: "Trips", value: "2.9M" },
+      { label: "R² Score", value: "0.96" },
+      { label: "Architecture", value: "Medallion" },
     ],
-    github: "https://github.com/jenildabhi10/Sentiment-Analysis-Project",
+    github: "https://github.com/jenildabhi10/nyc-taxi-etl-pipeline",
     featured: false,
     color: "var(--accent-green)",
-    icon: "💬",
-  },
-  {
-    id: "04",
-    title: "Credit Card Fraud Detection",
-    subtitle: "Imbalanced Classification",
-    description:
-      "Fraud detection on a highly imbalanced dataset (0.17% fraud rate). SMOTE oversampling + XGBoost classifier. Evaluated with AUC-ROC (~0.98) and Precision-Recall curves — not misleading accuracy.",
-    tags: ["Scikit-Learn", "SMOTE", "XGBoost", "Pandas", "Matplotlib"],
-    metrics: [
-      { label: "Recall", value: "~96%" },
-      { label: "AUC-ROC", value: "~0.98" },
-      { label: "Fraud", value: "0.17%" },
-    ],
-    github: "https://github.com/jenildabhi10/credit-card-fraud-detection",
-    featured: false,
-    color: "var(--accent-pink)",
-    icon: "💳",
-  },
-  {
-    id: "05",
-    title: "Customer Behavior Prediction",
-    subtitle: "Clustering + Churn Prediction",
-    description:
-      "K-Means customer segmentation (k=3) from messy real transaction data. Random Forest churn predictor with SMOTE. Full EDA pipeline from raw data to actionable retention insights.",
-    tags: ["K-Means", "Random Forest", "SMOTE", "Pandas", "Seaborn"],
-    metrics: [
-      { label: "Segments", value: "3" },
-      { label: "F1 Score", value: "~0.84" },
-      { label: "Accuracy", value: "~88%" },
-    ],
-    github: "https://github.com/jenildabhi10/customer-behavior-prediction",
-    featured: false,
-    color: "var(--accent-purple)",
-    icon: "🛍️",
+    icon: "🚕",
   },
 ];
 
@@ -131,8 +81,7 @@ export default function Projects() {
           </p>
           <h2 className="section-title">Featured Work</h2>
           <p className="section-subtitle">
-            Real-world data problems — ETL pipelines, ML models, NLP, and
-            energy analytics.
+            End-to-end data and ML systems: pipelines, forecasting, validation, and the apps on top.
           </p>
         </div>
 
@@ -162,7 +111,7 @@ export default function Projects() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "1fr 1fr 1fr",
+            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
             gap: "1.5rem",
           }}
           className="proj-grid-3"
